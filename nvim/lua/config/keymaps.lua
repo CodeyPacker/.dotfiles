@@ -20,3 +20,7 @@ map("n", "<leader>tp", ":tabp<CR>", { silent = true, desc = "Previous Tab" })
 
 map("n", "<leader><Tab>", "<C-^>", { desc = "Toggle Recent File" })
 map("n", "<leader>fm", lsp.format_buffer, { desc = "Format Buffer" })
+
+-- Project find and replace, in Herdr's Find mod. WezTerm sends Cmd+Shift+F/H as Alt+Shift+F/H.
+map({ "n", "x" }, "<M-F>", function() require("config.find_replace").open("search") end, { desc = "Find in Files" })
+map({ "n", "x" }, "<M-H>", function() require("config.find_replace").open("replace") end, { desc = "Replace in Files" })
