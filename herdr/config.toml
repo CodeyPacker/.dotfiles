@@ -3,13 +3,12 @@ onboarding = false
 [terminal]
 default_shell = "pwsh.exe"
 
-# PReview dark palette shared with WezTerm, Neovim, and the Starship prompt.
-# Backgrounds stay "reset" so WezTerm's translucent glass shows through.
+# PReview dark palette shared with Neovim and the Starship prompt.
 [theme.custom]
 panel_bg = "reset"
 surface_dim = "reset"
 sidebar_bg = "reset"
-active_row_bg = "#29234a" # accent-soft, the selected tab in WezTerm
+active_row_bg = "#29234a" # accent-soft
 selection_bg = "#2b2452"  # selection
 surface0 = "#262433"      # surface-raised, floats and popups
 surface1 = "#2a2837"      # hover
@@ -65,7 +64,6 @@ agent_panel_sort = "spaces"
 # Hide the left panel. prefix+b shows it, prefix+w lists workspaces.
 sidebar_start_collapsed = true
 sidebar_collapsed_mode = "hidden"
-# WezTerm's tab shows this title. The default adds "{hostname}: " first.
 window_title = "{workspace}"
 # Splits get a divider line, but no frame around the outside, like tmux.
 pane_outer_borders = false

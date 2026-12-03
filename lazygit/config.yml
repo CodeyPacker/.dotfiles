@@ -1,4 +1,4 @@
-# PReview dark palette shared with WezTerm, Neovim, herdr, and the Starship prompt.
+# PReview dark palette shared with Neovim, herdr, and the Starship prompt.
 # Inside Neovim, Snacks.lazygit builds its own theme from the colorscheme.
 gui:
   border: rounded

@@ -28,7 +28,6 @@ return {
     })
   end,
   keys = {
-    -- WezTerm sends Cmd+Shift+F/H as Alt+Shift+F/H, which also survives tmux.
     { "<M-F>", function() require("config.find_replace").open("search") end, mode = { "n", "x" }, desc = "Find in Files" },
     { "<M-H>", function() require("config.find_replace").open("replacement") end, mode = { "n", "x" }, desc = "Replace in Files" },
   },

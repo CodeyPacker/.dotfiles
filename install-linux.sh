@@ -38,8 +38,7 @@ link_path() {
 
 echo "Setting up Linux profile: $DOTFILES_PROFILE"
 
-# wl-clipboard backs Neovim's system clipboard on Wayland. ttf-droid provides
-# Droid Sans Mono, the WezTerm font on Linux.
+# wl-clipboard backs Neovim's system clipboard on Wayland.
 sudo pacman -Syu --needed --noconfirm \
   base-devel \
   curl \
@@ -53,10 +52,8 @@ sudo pacman -Syu --needed --noconfirm \
   ripgrep \
   starship \
   tmux \
-  ttf-droid \
   ttf-hack-nerd \
   unzip \
-  wezterm \
   wl-clipboard \
   zsh \
   zsh-autosuggestions
@@ -77,7 +74,6 @@ printf '%s\n' "$DOTFILES_PROFILE" > "$HOME/.config/dotfiles/profile"
 link_path "$DOTFILES_ROOT/zsh/.zshrc" "$HOME/.zshrc"
 link_path "$DOTFILES_ROOT/nvim" "$HOME/.config/nvim"
 link_path "$DOTFILES_ROOT/tmux/tmux.conf" "$HOME/.tmux.conf"
-link_path "$DOTFILES_ROOT/wezterm" "$HOME/.config/wezterm"
 link_path "$DOTFILES_ROOT/herdr" "$HOME/.config/herdr"
 link_path "$DOTFILES_ROOT/starship/starship.toml" "$HOME/.config/starship.toml"
 link_path "$DOTFILES_ROOT/ai/prompts" "$HOME/.config/ai-prompts"
@@ -96,4 +92,4 @@ if [ "$current_shell" != "$zsh_path" ]; then
   chsh -s "$zsh_path"
 fi
 
-echo "Done. Log out and back in so the new login shell takes effect, then open WezTerm."
+echo "Done. Log out and back in so the new login shell takes effect."

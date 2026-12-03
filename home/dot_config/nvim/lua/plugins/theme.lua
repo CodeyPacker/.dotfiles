@@ -1,5 +1,5 @@
 -- Syntax colors match Tourist's code view on Herdr's slate-dark theme (see `syntax` below).
--- xcodedark is only the base. UI accents use the PReview palette shared with WezTerm and Starship.
+-- xcodedark is only the base. UI accents use the PReview palette shared with Starship.
 return {
   {
     "arzg/vim-colors-xcode",
@@ -150,7 +150,6 @@ return {
       }) do
         vim.api.nvim_set_hl(0, group, { link = "Normal" })
       end
-      -- Embedded terminals use the exact same ANSI palette as WezTerm.
       local ansi = {
         "#14131b", "#ff7b7f", "#45d69a", "#f8c15a",
         "#86afff", "#b5a6ff", "#5fd3b0", "#aba8bd",

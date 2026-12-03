@@ -3,7 +3,6 @@
 Shared terminal and editor configuration for macOS, native Windows, and WSL:
 
 - Neovim with the same keybindings, plugins, Harpoon, and Rosé Pine Moon theme everywhere.
-- WezTerm with platform-specific macOS blur or Windows Acrylic styling.
 - Herdr with `Ctrl+A` prefix navigation and grouped agent panes.
 - Starship with the same prompt and palette in Zsh and PowerShell.
 - Shared global AI instructions for Claude Code and Codex.
@@ -14,7 +13,7 @@ Shared terminal and editor configuration for macOS, native Windows, and WSL:
 `DOTFILES_PROFILE` chooses the machine layer:
 
 - `personal-mac` is the default on macOS.
-- `personal-windows` is the default on Windows and launches the first installed WSL distribution in WezTerm.
+- `personal-windows` is the default on Windows.
 - `work-windows` is intentionally conservative until the work machine and its policies are known.
 
 The repository contains only portable settings. Machine-only paths belong under
@@ -60,7 +59,7 @@ Set-ExecutionPolicy -Scope Process Bypass
 ```
 
 The script installs the native host tools with WinGet, installs Hack Nerd Font for
-the current user, configures WezTerm/Starship/Herdr through environment variables,
+the current user, configures Starship/Herdr through environment variables,
 adds a small loader to the PowerShell profile, and creates the Neovim config junction.
 The optional `-InstallWSL` switch may request elevation and a Windows restart.
 
@@ -83,7 +82,6 @@ filesystem overhead of developing under `/mnt/c`.
 Copy only the examples you need:
 
 ```text
-wezterm/wezterm.local.lua.example     -> ~/.config/dotfiles/wezterm.local.lua
 nvim/nvim.local.lua.example           -> ~/.config/dotfiles/nvim.local.lua
 zsh/zsh.local.zsh.example             -> ~/.config/dotfiles/zsh.local.zsh
 powershell/powershell.local.ps1.example -> ~/.config/dotfiles/powershell.local.ps1

@@ -71,7 +71,6 @@ printf '%s\n' "$DOTFILES_PROFILE" > "$HOME/.config/dotfiles/profile"
 link_path "$DOTFILES_ROOT/zsh/.zshrc" "$HOME/.zshrc"
 link_path "$DOTFILES_ROOT/nvim" "$HOME/.config/nvim"
 link_path "$DOTFILES_ROOT/tmux/tmux.conf" "$HOME/.tmux.conf"
-link_path "$DOTFILES_ROOT/wezterm" "$HOME/.config/wezterm"
 link_path "$DOTFILES_ROOT/herdr" "$HOME/.config/herdr"
 # Herdr desktop app mods live in their own repos under ~/personal, same as on Windows.
 # A mod is linked only when its repo is cloned. Keep this list in step with install.ps1.

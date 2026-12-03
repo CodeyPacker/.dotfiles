@@ -40,13 +40,6 @@ function yr { yarn refresh }
 function ycyd { yarn clean && yarn develop }
 function ycys { yarn clean && yarn serve }
 
-# Tmux
-function ta { tmux attach -t @args }
-function tnew { tmux new -s @args }
-function tls { tmux ls @args }
-function tkill { tmux kill-session -t @args }
-function tkillall { tmux kill-server }
-
 function ll { Get-ChildItem -Force @args }
 
 # Light or dark mode on this computer: theme, theme light|dark|toggle

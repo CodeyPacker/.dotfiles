@@ -113,4 +113,3 @@ link_path "$DOTFILES_ROOT/ai/skills/tech-spec" "$HOME/.claude/skills/tech-spec"
 link_path "$DOTFILES_ROOT/ai/skills/herdr-background" "$HOME/.claude/skills/herdr-background"
 
 echo "Done. Run 'chsh -s $(command -v zsh)' if you want Zsh as your default WSL shell."
-echo "Then open a new WezTerm window."

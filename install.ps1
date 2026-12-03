@@ -4,7 +4,10 @@ param(
   [string]$Profile = "personal-windows",
   [switch]$SkipPackages,
   [switch]$InstallWSL,
-  [switch]$InstallNativeHerdr
+  [switch]$InstallNativeHerdr,
+  # Where the herdr-mods repo is cloned. Defaults to the first of ~\personal\herdr-mods
+  # and ~\repos\herdr-mods that exists.
+  [string]$HerdrModsRoot
 )
 
 Set-StrictMode -Version Latest
@@ -105,7 +108,13 @@ function Set-FileSymbolicLink {
 
 function Set-PowerShellLoader {
   $loaderPath = Join-Path $dotfilesRoot "powershell\profile.ps1"
-  $profilePath = $PROFILE.CurrentUserAllHosts
+  # $PROFILE is not set in some non-interactive hosts, so fall back to the standard path.
+  $profilePath = if ($PROFILE -and $PROFILE.PSObject.Properties["CurrentUserAllHosts"]) {
+    $PROFILE.CurrentUserAllHosts
+  } else {
+    $profileFolder = if ($PSVersionTable.PSEdition -eq "Core") { "PowerShell" } else { "WindowsPowerShell" }
+    Join-Path ([Environment]::GetFolderPath("MyDocuments")) "$profileFolder\profile.ps1"
+  }
   New-Item -ItemType Directory -Path (Split-Path -Parent $profilePath) -Force | Out-Null
 
   $content = ""
@@ -215,11 +224,6 @@ New-Item -ItemType Directory -Path $localConfigRoot -Force | Out-Null
 [Environment]::SetEnvironmentVariable("DOTFILES_ROOT", $dotfilesRoot, "User")
 [Environment]::SetEnvironmentVariable("DOTFILES_PROFILE", $Profile, "User")
 [Environment]::SetEnvironmentVariable(
-  "WEZTERM_CONFIG_FILE",
-  (Join-Path $dotfilesRoot "wezterm\wezterm.lua"),
-  "User"
-)
-[Environment]::SetEnvironmentVariable(
   "STARSHIP_CONFIG",
   (Join-Path $dotfilesRoot "starship\starship.toml"),
   "User"
@@ -240,11 +244,21 @@ Set-FileSymbolicLink -Source $promptPath -Target (Join-Path $HOME ".codex\AGENTS
 Set-DirectoryJunction -Source (Join-Path $dotfilesRoot "ai\skills\tour") -Target (Join-Path $HOME ".claude\skills\tour")
 Set-DirectoryJunction -Source (Join-Path $dotfilesRoot "ai\skills\herdr-background") -Target (Join-Path $HOME ".claude\skills\herdr-background")
 Set-DirectoryJunction -Source (Join-Path $dotfilesRoot "ai\skills\tech-spec") -Target (Join-Path $HOME ".claude\skills\tech-spec")
-Set-DirectoryJunction -Source (Join-Path $dotfilesRoot "mprocs") -Target (Join-Path $env:APPDATA "mprocs")
-# Herdr desktop app mods live in their own repo (personal/herdr-mods). The app hot
+# Herdr desktop app mods live in their own repo (herdr-mods). The app hot
 # reloads through the junctions, so edits there show up live.
-foreach ($mod in @("branch", "bruno", "git-good", "jump", "keybinds", "portal", "run", "spotify", "tickets", "tourist", "vaultr", "zen")) {
-  Set-DirectoryJunction -Source (Join-Path $HOME "personal\herdr-mods\$mod\mods\$mod") -Target (Join-Path $HOME ".config\herdr-app\mods\$mod")
+# Every <mod>\mods\<name> folder in that repo is linked, islands-* included.
+if (-not $HerdrModsRoot) {
+  $HerdrModsRoot = @("personal\herdr-mods", "repos\herdr-mods") |
+    ForEach-Object { Join-Path $HOME $_ } |
+    Where-Object { Test-Path -LiteralPath $_ } |
+    Select-Object -First 1
+}
+if ($HerdrModsRoot -and (Test-Path -LiteralPath $HerdrModsRoot)) {
+  Get-ChildItem -Path (Join-Path $HerdrModsRoot "*\mods\*") -Directory | ForEach-Object {
+    Set-DirectoryJunction -Source $_.FullName -Target (Join-Path $HOME ".config\herdr-app\mods\$($_.Name)")
+  }
+} else {
+  Write-Host "herdr-mods repo not found, skipping its mods. Pass -HerdrModsRoot to set it." -ForegroundColor Yellow
 }
 # Mods kept in their own repos, linked only when that repo is cloned.
 foreach ($pair in @(@("sharp", "personal\sharp\mod"), @("tutor", "personal\tutor\mod"))) {
@@ -255,7 +269,10 @@ foreach ($pair in @(@("sharp", "personal\sharp\mod"), @("tutor", "personal\tutor
 }
 # ctrl-a l switches light and dark mode through this mod. It runs theme\theme.ps1.
 Set-DirectoryJunction -Source (Join-Path $dotfilesRoot "theme\herdr-mod") -Target (Join-Path $HOME ".config\herdr-app\mods\theme-toggle")
-Set-DirectoryJunction -Source (Join-Path $dotfilesRoot "ai\skills\herdr-background\herdr-mod") -Target (Join-Path $HOME ".config\herdr-app\mods\wallpaper")
+# herdr-mods carries a newer wallpaper mod; use this copy only when it is missing.
+if (-not ($HerdrModsRoot -and (Test-Path -LiteralPath (Join-Path $HerdrModsRoot "wallpaper\mods\wallpaper")))) {
+  Set-DirectoryJunction -Source (Join-Path $dotfilesRoot "ai\skills\herdr-background\herdr-mod") -Target (Join-Path $HOME ".config\herdr-app\mods\wallpaper")
+}
 # Folders only. Herdr rewrites its settings files in place, which would replace a file link.
 foreach ($dir in @("themes", "layouts", "backgrounds")) {
   Set-DirectoryJunction -Source (Join-Path $dotfilesRoot "herdr-app\$dir") -Target (Join-Path $HOME ".config\herdr-app\$dir")

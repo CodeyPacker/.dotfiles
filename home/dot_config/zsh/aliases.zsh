@@ -33,11 +33,4 @@ alias yr="yarn refresh"
 alias ycyd="yarn clean && yarn develop"
 alias ycys="yarn clean && yarn serve"
 
-# Tmux fallback
-alias ta="tmux attach -t"
-alias tnew="tmux new -s"
-alias tls="tmux ls"
-alias tkill="tmux kill-session -t"
-alias tkillall="tmux kill-server"
-
 alias ll="ls -lAh"
