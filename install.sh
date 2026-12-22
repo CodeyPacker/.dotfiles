@@ -125,8 +125,8 @@ fi
 git -C "$DOTFILES_ROOT" config core.hooksPath .githooks
 link_path "$DOTFILES_ROOT/starship/starship.toml" "$HOME/.config/starship.toml"
 link_path "$DOTFILES_ROOT/ai/prompts" "$HOME/.config/ai-prompts"
-link_path "$DOTFILES_ROOT/ai/prompts/sr_opus_5_system_prompt.md" "$HOME/.claude/CLAUDE.md"
-link_path "$DOTFILES_ROOT/ai/prompts/sr_opus_5_system_prompt.md" "$HOME/.codex/AGENTS.md"
+link_path "$DOTFILES_ROOT/ai/prompts/AGENTS.md" "$HOME/.claude/CLAUDE.md"
+link_path "$DOTFILES_ROOT/ai/prompts/AGENTS.md" "$HOME/.codex/AGENTS.md"
 link_path "$DOTFILES_ROOT/ai/skills/tour" "$HOME/.claude/skills/tour"
 link_path "$DOTFILES_ROOT/ai/skills/tech-spec" "$HOME/.claude/skills/tech-spec"
 link_path "$DOTFILES_ROOT/ai/skills/herdr-background" "$HOME/.claude/skills/herdr-background"

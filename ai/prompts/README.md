@@ -3,12 +3,13 @@
 This directory is the canonical, version-controlled home for personal AI
 instructions shared across machines.
 
-`sr_opus_5_system_prompt.md` is mirrored unchanged from
+`AGENTS.md` started as a copy of
 [`disler/fixing-smartass-opus-5`](https://github.com/disler/fixing-smartass-opus-5)
-and remains covered by the adjacent upstream MIT license.
+and has been rewritten since. The adjacent upstream MIT license covers
+the original text.
 
-The installers expose this directory at `~/.config/ai-prompts` and use the
-prompt as global personal guidance for:
+The installers expose this directory at `~/.config/ai-prompts` and link
+`AGENTS.md` as global personal guidance for:
 
 - Claude Code: `~/.claude/CLAUDE.md`
 - Codex: `~/.codex/AGENTS.md`
