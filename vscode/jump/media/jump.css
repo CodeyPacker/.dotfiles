@@ -1,0 +1,100 @@
+/* The Jump popup. Every color is a VS Code theme color, so it follows the theme.
+   The frame, badges and avatars match the Run popup. */
+:root {
+  --popover: var(--vscode-editorWidget-background);
+  --raised: var(--vscode-input-background);
+  --border: var(--vscode-editorWidget-border, var(--vscode-widget-border, rgba(128, 128, 128, 0.35)));
+  --selected: var(--vscode-list-activeSelectionBackground);
+  --hover: var(--vscode-list-hoverBackground);
+  --foreground: var(--vscode-foreground);
+  --dim: var(--vscode-descriptionForeground);
+  --accent: var(--vscode-focusBorder);
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px 16px;
+  font-family: var(--vscode-font-family);
+  font-size: 13px;
+  color: var(--foreground);
+}
+
+.frame {
+  box-sizing: border-box;
+  width: 560px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--popover);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px var(--vscode-widget-shadow, rgba(0, 0, 0, 0.35));
+}
+
+/* The filter box: shown once you press "/" or while it holds text. */
+.filter {
+  box-sizing: border-box; width: 100%; height: 26px; padding: 0 8px;
+  background: var(--raised); color: var(--foreground);
+  border: 1px solid var(--accent); border-radius: 6px;
+  font: inherit; outline: none;
+}
+
+/* Scrolls past 520 px, so the key hints stay on screen. */
+.list { display: flex; flex-direction: column; gap: 10px; max-height: 520px; overflow-y: auto; }
+.section { display: flex; flex-direction: column; gap: 2px; }
+.label {
+  padding: 0 6px 2px; font-size: 10px; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--dim);
+}
+.label .where { text-transform: none; letter-spacing: 0; font-weight: 400; }
+
+.row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 0 6px; flex: none;
+  border-radius: 6px; cursor: pointer; white-space: nowrap;
+}
+.row:hover { background: var(--hover); }
+.row.on { background: var(--selected); }
+
+/* Open repos: taller rows, a filled avatar, a bold name and their tab count. */
+.row.open { height: 34px; }
+.row.open .avatar { width: 22px; height: 22px; font-size: 12px; }
+.row.open .name { font-size: 13.5px; font-weight: 600; }
+/* The repo you're in: an accent bar on its left edge. */
+.row.current { box-shadow: inset 2px 0 0 var(--accent); }
+
+/* Other repos: short rows, an outlined avatar and a quieter name. */
+.row.other { height: 24px; }
+.row.other .avatar { background: none !important; border: 1px solid; width: 14px; height: 14px; font-size: 9px; }
+.row.other .name { color: var(--dim); }
+.row.other.on .name, .row.other:hover .name { color: var(--foreground); }
+
+.badge {
+  display: flex; align-items: center; justify-content: center; flex: none;
+  min-width: 22px; height: 20px; padding: 0 5px; box-sizing: border-box;
+  background: var(--raised); border: 1px solid var(--border); border-radius: 5px;
+  font-size: 11px; font-weight: 600; color: var(--foreground);
+}
+.row.other .badge { height: 18px; font-weight: 500; color: var(--dim); }
+.badge.strong { border-color: var(--accent); }
+.badge .lit { color: var(--accent); }
+
+.avatar {
+  display: flex; align-items: center; justify-content: center; flex: none;
+  box-sizing: border-box; border-radius: 5px; font-weight: 700; color: #ffffff;
+}
+.name { flex: none; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+.detail { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 11px; color: var(--dim); }
+.tag {
+  flex: none; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 600;
+  color: var(--accent); border: 1px solid var(--accent);
+}
+
+.dim { color: var(--dim); padding: 0 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 2px 8px; padding: 0 6px; font-size: 10px; }
+.hint { display: flex; gap: 4px; }
+.hint .key { color: var(--accent); font-weight: 600; }
+.hint .what { color: var(--dim); }

@@ -1,0 +1,132 @@
+{
+  "name": "run",
+  "displayName": "Run",
+  "description": "mprocs inside VS Code: start, stop, restart and watch a repo's processes from one keyboard popup.",
+  "publisher": "codyp",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "run.open",
+        "title": "Run: Open"
+      }
+    ],
+    "keybindings": [
+      {
+        "key": "ctrl+shift+r",
+        "mac": "cmd+shift+r",
+        "command": "run.open"
+      },
+      {
+        "key": "ctrl+a r",
+        "command": "run.open"
+      },
+      {
+        "key": "ctrl+n",
+        "command": "run.down",
+        "when": "activeWebviewPanelId == 'run.panel'"
+      },
+      {
+        "key": "ctrl+p",
+        "command": "run.up",
+        "when": "activeWebviewPanelId == 'run.panel'"
+      }
+    ],
+    "taskDefinitions": [
+      {
+        "type": "run",
+        "required": [
+          "key",
+          "name"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "The repo folder and process name this task runs."
+          },
+          "name": {
+            "type": "string",
+            "description": "The process name from herdr.procs.json."
+          }
+        }
+      }
+    ],
+    "configuration": {
+      "title": "Run",
+      "properties": {
+        "run.shortcuts": {
+          "type": "object",
+          "markdownDescription": "The key for each shortcut in the Run popup, written like `s`, `shift-x` or `ctrl-k`. An empty string turns the shortcut off. A letter given to a shortcut is never used as a row hint.",
+          "default": {
+            "start": "s",
+            "stop": "x",
+            "restart": "r",
+            "up": "u",
+            "stopall": "shift-x",
+            "keep": "o"
+          },
+          "properties": {
+            "start": {
+              "type": "string",
+              "description": "Start the selected process."
+            },
+            "stop": {
+              "type": "string",
+              "description": "Stop the selected process."
+            },
+            "restart": {
+              "type": "string",
+              "description": "Stop, then start the selected process."
+            },
+            "up": {
+              "type": "string",
+              "description": "Start every autostart process that is not running, in the selected folder."
+            },
+            "stopall": {
+              "type": "string",
+              "description": "Stop everything running in the selected folder."
+            },
+            "keep": {
+              "type": "string",
+              "description": "Open the selected process's terminal as an editor tab."
+            }
+          },
+          "additionalProperties": false
+        },
+        "run.showLetters": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a letter at the start of each row, and select a row by typing its letter. Turn off to move with j/k and the arrows only."
+        },
+        "run.showHints": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the key hints at the bottom of the Run popup. The keys work either way."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "test": "tsc -p . && node --test test/",
+    "package": "vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.93.0",
+    "@vscode/vsce": "^3.2.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  }
+}

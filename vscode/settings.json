@@ -3,6 +3,7 @@
     "editor.accessibilitySupport": "off",
     "vim.useSystemClipboard": true,
     "vim.leader": "<space>",
+    "vim.handleKeys": { "<C-a>": false },
     "terminal.integrated.commandsToSkipShell": [
         "workbench.action.closePanel",
         "workbench.files.action.focusFilesExplorer"
@@ -18,15 +19,15 @@
         { "before": ["s"], "after": ["\"", "_", "s"] },
         { "before": ["S"], "after": ["\"", "_", "S"] },
         { "before": ["<C-c>"], "after": ["\"", "+", "y", "y"] },
-        { "before": ["leader", "f", "f"], "commands": ["workbench.action.quickOpen"] },
-        { "before": ["leader", "f", "s"], "commands": ["workbench.action.findInFiles"] },
+        { "before": ["leader", "f", "f"], "commands": ["jump.files"] },
+        { "before": ["leader", "f", "s"], "commands": ["jump.search"] },
         { "before": ["leader", "f", "r"], "commands": ["workbench.action.openRecent"] },
         { "before": ["leader", "b"], "commands": ["workbench.action.toggleSidebarVisibility"] },
         { "before": ["leader", "z"], "commands": ["workbench.action.toggleZenMode"] },
         { "before": ["leader", "m"], "commands": ["harpoon.mark"] },
         { "before": ["leader", "e"], "commands": ["harpoon.menu"] },
         { "before": ["leader", "f", "m"], "commands": ["editor.action.formatDocument"] },
-        { "before": ["leader", "f", "p"], "commands": ["projectManager.listProjects"] }
+        { "before": ["leader", "f", "p"], "commands": ["jump.open"] }
     ],
     "vim.visualModeKeyBindingsNonRecursive": [
         { "before": ["x"], "after": ["\"", "_", "x"] },

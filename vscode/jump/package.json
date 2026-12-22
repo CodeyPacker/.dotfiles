@@ -1,0 +1,77 @@
+{
+  "name": "jump",
+  "displayName": "Jump",
+  "description": "Keep many repos in one window and jump between them. Each repo keeps its own tabs, and search stays inside the repo you're in.",
+  "publisher": "codyp",
+  "version": "0.2.0",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "jump.open",
+        "title": "Jump: Go To Repo"
+      },
+      {
+        "command": "jump.search",
+        "title": "Jump: Search In Current Repo"
+      },
+      {
+        "command": "jump.files",
+        "title": "Jump: Find File In Current Repo"
+      }
+    ],
+    "keybindings": [
+      {
+        "key": "ctrl+a j",
+        "command": "jump.open"
+      },
+      {
+        "key": "ctrl+n",
+        "command": "jump.down",
+        "when": "activeWebviewPanelId == 'jump.panel'"
+      },
+      {
+        "key": "ctrl+p",
+        "command": "jump.up",
+        "when": "activeWebviewPanelId == 'jump.panel'"
+      }
+    ],
+    "configuration": {
+      "title": "Jump",
+      "properties": {
+        "jump.repoFolders": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "~/repos"
+          ],
+          "markdownDescription": "Folders whose git repos show up in the Jump list, alongside Project Manager's saved projects. Only repos directly inside each folder are listed. `~` means your home folder."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "test": "tsc -p . && node --test test/",
+    "package": "vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.0",
+    "typescript": "^5.4.0"
+  }
+}

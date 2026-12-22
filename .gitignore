@@ -22,9 +22,9 @@ herdr/sessions/
 herdr/picker/*.exe
 
 # VS Code extension build output
-vscode/harpoon/node_modules/
-vscode/harpoon/out/
-vscode/harpoon/*.vsix
+vscode/*/node_modules/
+vscode/*/out/
+vscode/*/*.vsix
 
 # Herdr app rewrites its shipped themes on every start.
 herdr-app/themes/atom-one-dark.json
