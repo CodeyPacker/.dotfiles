@@ -21,7 +21,7 @@
           },
           "border": {
             "width": 1,
-            "color": "border"
+            "color": "#0d0f1300"
           },
           "radius": 14,
           "window_drag": true
@@ -45,7 +45,7 @@
               "min": 90,
               "border": {
                 "width": 1,
-                "color": "border"
+                "color": "#0d0f1300"
               },
               "radius": 14
             },
@@ -61,7 +61,7 @@
               "min": 90,
               "border": {
                 "width": 1,
-                "color": "border"
+                "color": "#0d0f1300"
               },
               "radius": 14
             }
@@ -83,7 +83,7 @@
           "hidden": true,
           "border": {
             "width": 1,
-            "color": "border"
+            "color": "#0d0f1300"
           },
           "radius": 14
         }
@@ -158,14 +158,14 @@
                     "height": 30,
                     "position": "top"
                   },
-                  "background": "#0d0f13f2",
+                  "background": "#0d0f13d9",
                   "border": {
                     "width": 1,
-                    "color": "border"
+                    "color": "#0d0f1300"
                   },
                   "focus": {
                     "width": 1,
-                    "color": "border"
+                    "color": "#0d0f1300"
                   },
                   "radius": 14,
                   "gap": 12,
@@ -225,7 +225,7 @@
               },
               "border": {
                 "width": 1,
-                "color": "border"
+                "color": "#0d0f1300"
               },
               "radius": 14
             },
@@ -244,22 +244,7 @@
               },
               "border": {
                 "width": 1,
-                "color": "border"
-              },
-              "radius": 14
-            },
-            {
-              "id": "usage-limits",
-              "type": "block",
-              "content": {
-                "mod": "usage-limits"
-              },
-              "size": {
-                "px": 320
-              },
-              "border": {
-                "width": 1,
-                "color": "border"
+                "color": "#0d0f1300"
               },
               "radius": 14
             },
@@ -279,7 +264,7 @@
               },
               "border": {
                 "width": 1,
-                "color": "border"
+                "color": "#0d0f1300"
               },
               "radius": 14
             }
@@ -296,7 +281,7 @@
     }
   ],
   "background": {
-    "image": "backgrounds/solo.jpeg",
+    "image": "backgrounds/01. Rosé Pine.jpeg",
     "fit": "cover"
   },
   "padding": 12,
